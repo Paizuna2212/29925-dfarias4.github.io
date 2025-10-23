@@ -1,0 +1,77 @@
+<!-- formulario.html -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Registro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../Js/formularioRegistro.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-6 border">
+                <form class="form-group" action="/procesar" method="post">
+                    <fieldset>
+                        <legend>DIRECCION DE ENVIO</legend>
+                        <label for="calle Principal">Calle Principal</label><br>
+                        <input type="text" id="callePrincipal" name="callePrincipal"><br><br>
+
+                        <label for="transversal">Transversal</label><br>
+                        <input type="text" id="transversal" name="transversal"><br><br>
+
+                        <label>
+                            <input type="checkbox" id="entregaPropietario" value="propietario" onclick="desmarcarOtro('entregaTercero')">
+                            Entrega al propietario
+                        </label>
+
+                        <br>
+
+                        <label>
+                            <input type="checkbox" id="entregaTercero" value="tercero" onclick="desmarcarOtro('entregaPropietario')">
+                            Entrega a un tercero
+                        </label><br><br>
+
+                        <input type="submit" id="botonEnviar" value="Enviar Datos" disabled>
+                    </fieldset>
+
+                </form>
+            </div>
+
+            <div class="col-6 border " >
+
+                <form class="form-group" action="#" method="post" id="formInfoConfidencial" style="display: none;">
+                    <fieldset>
+                        <legend>INFORMACION CONFIDENCIAL</legend>
+                        <label for="codigo postal">Codigo Postal:</label>
+                        <input type="text" id="codigoPostal" name="codigoPostal"><br><br>
+
+                        <label for="direccion">Referencia de la Direccion</label><br>
+                        <textarea id="direccion" name="direccion"></textarea><br><br>
+
+
+                        <input type="submit" value="Guardar">
+                    </fieldset>
+
+                </form>
+
+            </div>
+
+
+        </div>
+
+
+
+
+    </div>
+
+</body>
+
+</html>
